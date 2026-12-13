@@ -1,7 +1,11 @@
 require("settings")
 require("mappings")
 require("lazy-config")
-require("colorschemes-config.default")
+-- default.lua is a git-ignored symlink set by noctalia-nvim-theme (dotfiles bin).
+-- Fresh clone without it: failover to catppuccin.
+if not pcall(require, "colorschemes-config.default") then
+    require("colorschemes-config.catppuccin")
+end
 require("autosession-config")
 
 local colors_dir = vim.fn.stdpath("config") .. "/lua/colorschemes-config"
